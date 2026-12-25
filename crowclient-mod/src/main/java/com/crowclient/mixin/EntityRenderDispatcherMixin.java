@@ -22,6 +22,7 @@ public class EntityRenderDispatcherMixin {
             VertexConsumerProvider vertexConsumers,
             EntityRenderState renderState,
             float opacity,
+            float tickDelta,
             WorldView world,
             float radius,
             CallbackInfo ci
