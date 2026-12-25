@@ -37,6 +37,6 @@ jobs:
       - name: Upload compiled JAR
         uses: actions/upload-artifact@v7
         with:
-          name: crowclient-mod-1.21.4
-          path: crowclient-mod/build/libs/*.jar
+          path: crowclient-mod/build/libs/crowclient-mod-1.2.0.jar
+          archive: false
           if-no-files-found: error
