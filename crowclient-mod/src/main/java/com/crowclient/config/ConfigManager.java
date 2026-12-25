@@ -31,17 +31,25 @@ public class ConfigManager {
         boolean ambientFeathers = true;
         boolean uiSounds = true;
         boolean smartHud = true;
+        boolean discordRpc = true;
+        String discordAppId = "";
+        boolean voiceEnabled = false;
+        String skinStyle = "crow";
         String lastServerAddress = "";
         String lastServerName = "";
         boolean autoReconnect = true;
         int reconnectDelaySec = 5;
         int reconnectMaxAttempts = 5;
         Map<String, Boolean> enabled = new HashMap<>();
+        Map<String, Boolean> favorites = new HashMap<>();
         Map<String, int[]> hudPositions = new HashMap<>();
         Map<String, Float> hudScales = new HashMap<>();
         Map<String, Boolean> showBackground = new HashMap<>();
         Map<String, Boolean> textShadow = new HashMap<>();
         Map<String, Integer> textColor = new HashMap<>();
+        Map<String, Boolean> settingBools = new HashMap<>();
+        Map<String, Double> settingNums = new HashMap<>();
+        Map<String, Integer> settingColors = new HashMap<>();
         List<ModuleProfile> profiles = new ArrayList<>();
         List<Waypoint> waypoints = new ArrayList<>();
     }
@@ -60,6 +68,10 @@ public class ConfigManager {
             CrowClientMod.ambientFeathers = data.ambientFeathers;
             CrowClientMod.uiSounds = data.uiSounds;
             CrowClientMod.smartHud = data.smartHud;
+            CrowClientMod.discordRpc = data.discordRpc;
+            if (data.discordAppId != null) CrowClientMod.discordAppId = data.discordAppId.trim();
+            CrowClientMod.voiceEnabled = data.voiceEnabled;
+            if (data.skinStyle != null && !data.skinStyle.isBlank()) CrowClientMod.skinStyle = data.skinStyle;
             if (data.lastServerAddress != null) CrowClientMod.lastServerAddress = data.lastServerAddress;
             if (data.lastServerName != null) CrowClientMod.lastServerName = data.lastServerName;
             CrowClientMod.autoReconnect = data.autoReconnect;
@@ -68,6 +80,9 @@ public class ConfigManager {
             for (Module m : modules.getAll()) {
                 if (data.enabled != null && data.enabled.containsKey(m.getId())) {
                     m.setEnabled(data.enabled.get(m.getId()));
+                }
+                if (data.favorites != null && data.favorites.containsKey(m.getId())) {
+                    m.setFavorite(Boolean.TRUE.equals(data.favorites.get(m.getId())));
                 }
                 if (data.hudPositions != null && data.hudPositions.containsKey(m.getId())) {
                     int[] pos = data.hudPositions.get(m.getId());
@@ -84,6 +99,26 @@ public class ConfigManager {
                 }
                 if (data.textColor != null && data.textColor.containsKey(m.getId())) {
                     m.setTextColor(data.textColor.get(m.getId()));
+                }
+                for (var s : m.getSettings()) {
+                    String sk = m.getId() + "." + s.getKey();
+                    switch (s.getType()) {
+                        case BOOLEAN -> {
+                            if (data.settingBools != null && data.settingBools.containsKey(sk)) {
+                                s.setBool(Boolean.TRUE.equals(data.settingBools.get(sk)));
+                            }
+                        }
+                        case NUMBER -> {
+                            if (data.settingNums != null && data.settingNums.containsKey(sk)) {
+                                s.setNumber(data.settingNums.get(sk));
+                            }
+                        }
+                        case COLOR -> {
+                            if (data.settingColors != null && data.settingColors.containsKey(sk)) {
+                                s.setColor(data.settingColors.get(sk));
+                            }
+                        }
+                    }
                 }
             }
             if (data.profiles != null && !data.profiles.isEmpty()) {
@@ -113,6 +148,10 @@ public class ConfigManager {
             data.ambientFeathers = CrowClientMod.ambientFeathers;
             data.uiSounds = CrowClientMod.uiSounds;
             data.smartHud = CrowClientMod.smartHud;
+            data.discordRpc = CrowClientMod.discordRpc;
+            data.discordAppId = CrowClientMod.discordAppId;
+            data.voiceEnabled = CrowClientMod.voiceEnabled;
+            data.skinStyle = CrowClientMod.skinStyle;
             data.lastServerAddress = CrowClientMod.lastServerAddress;
             data.lastServerName = CrowClientMod.lastServerName;
             data.autoReconnect = CrowClientMod.autoReconnect;
@@ -120,11 +159,20 @@ public class ConfigManager {
             data.reconnectMaxAttempts = CrowClientMod.reconnectMaxAttempts;
             for (Module m : modules.getAll()) {
                 data.enabled.put(m.getId(), m.isEnabled());
+                if (m.isFavorite()) data.favorites.put(m.getId(), true);
                 data.hudPositions.put(m.getId(), new int[]{m.getHudX(), m.getHudY()});
                 data.hudScales.put(m.getId(), m.getScale());
                 data.showBackground.put(m.getId(), m.isShowBackground());
                 data.textShadow.put(m.getId(), m.isTextShadow());
                 data.textColor.put(m.getId(), m.getTextColor());
+                for (var s : m.getSettings()) {
+                    String sk = m.getId() + "." + s.getKey();
+                    switch (s.getType()) {
+                        case BOOLEAN -> data.settingBools.put(sk, s.getBool());
+                        case NUMBER -> data.settingNums.put(sk, s.getNumber());
+                        case COLOR -> data.settingColors.put(sk, s.getColor());
+                    }
+                }
             }
             data.profiles.addAll(modules.getProfiles());
             data.waypoints.addAll(waypoints.getAll());

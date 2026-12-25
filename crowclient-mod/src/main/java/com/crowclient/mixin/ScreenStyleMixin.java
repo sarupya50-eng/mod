@@ -51,7 +51,7 @@ public abstract class ScreenStyleMixin {
         if (isSelect) {
             DrawHelper.drawIconCube(ctx, bx, by, 0xFFFFFFFF);
         } else if (isCreate) {
-            DrawHelper.drawIconSparkle(ctx, bx, by, 0xFFFFFFFF);
+            DrawHelper.drawIconStar(ctx, bx, by, 0xFFFFFFFF);
         } else {
             DrawHelper.drawIconGlobe(ctx, bx, by, 0xFFFFFFFF);
         }

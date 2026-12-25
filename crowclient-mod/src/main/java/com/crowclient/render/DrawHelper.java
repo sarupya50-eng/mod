@@ -775,6 +775,110 @@ public final class DrawHelper {
         fillCircle(ctx, cx + 2.4f, cy + 2.0f, 1.9f, col);
     }
 
+    public static void drawIconPlay(DrawContext ctx, float cx, float cy, int col) {
+        fillTriangle(ctx, cx - 2.5f, cy - 3.6f, cx - 2.5f, cy + 3.6f, cx + 3.6f, cy, col);
+    }
+
+    public static void drawIconPause(DrawContext ctx, float cx, float cy, int col) {
+        fillRoundedF(ctx, cx - 3.0f, cy - 3.6f, 2.0f, 7.2f, 0.7f, col, col);
+        fillRoundedF(ctx, cx + 1.0f, cy - 3.6f, 2.0f, 7.2f, 0.7f, col, col);
+    }
+
+    public static void drawIconPrev(DrawContext ctx, float cx, float cy, int col) {
+        fillRoundedF(ctx, cx - 3.4f, cy - 3.2f, 1.3f, 6.4f, 0.5f, col, col);
+        fillTriangle(ctx, cx + 3.2f, cy - 3.2f, cx + 3.2f, cy + 3.2f, cx - 1.8f, cy, col);
+    }
+
+    public static void drawIconNext(DrawContext ctx, float cx, float cy, int col) {
+        fillTriangle(ctx, cx - 3.2f, cy - 3.2f, cx - 3.2f, cy + 3.2f, cx + 1.8f, cy, col);
+        fillRoundedF(ctx, cx + 2.1f, cy - 3.2f, 1.3f, 6.4f, 0.5f, col, col);
+    }
+
+    public static void drawIconStarOutline(DrawContext ctx, int cx, int cy, int col) {
+        for (int i = 0; i < 5; i++) {
+            double a0 = -Math.PI * 0.5 + i * (Math.PI * 2.0 / 5.0);
+            double a1 = a0 + Math.PI / 5.0;
+            double a2 = a0 + Math.PI * 2.0 / 5.0;
+            drawLine(ctx, cx + (float) Math.cos(a0) * 5.0f, cy + (float) Math.sin(a0) * 5.0f,
+                    cx + (float) Math.cos(a1) * 2.2f, cy + (float) Math.sin(a1) * 2.2f, 1.05f, col);
+            drawLine(ctx, cx + (float) Math.cos(a1) * 2.2f, cy + (float) Math.sin(a1) * 2.2f,
+                    cx + (float) Math.cos(a2) * 5.0f, cy + (float) Math.sin(a2) * 5.0f, 1.05f, col);
+        }
+    }
+
+    /** Crisp stylized character preview matching Mod Preview's right-side SkinViewerCard outfits. */
+    public static void drawSkinCharacter(DrawContext ctx, float cx, float cy, float scale, String style, int accentCol) {
+        int primary = accentCol;
+        int secondary = 0xFF0E1627;
+        int visor = getBrightTint(accentCol);
+        int hair = 0xFF151C2B;
+        int skin = 0xFFDFB496;
+        if ("knight".equalsIgnoreCase(style)) {
+            primary = 0xFF94A3B8;
+            secondary = 0xFF1E293B;
+            visor = 0xFF38BDF8;
+            hair = 0xFF475569;
+            skin = 0xFF64748B;
+        } else if ("stealth".equalsIgnoreCase(style)) {
+            primary = 0xFF1E293B;
+            secondary = 0xFF0B1120;
+            visor = 0xFF34D399;
+            hair = 0xFF0F172A;
+            skin = 0xFF273449;
+        } else if ("cyber".equalsIgnoreCase(style)) {
+            primary = 0xFF06B6D4;
+            secondary = 0xFF0B1726;
+            visor = 0xFFA5F3FC;
+            hair = 0xFF0E7490;
+            skin = 0xFFD9AE94;
+        }
+
+        ctx.getMatrices().push();
+        ctx.getMatrices().translate(cx, cy, 0);
+        ctx.getMatrices().scale(scale, scale, 1f);
+
+        // Floor glow shadow
+        fillRadialGlow(ctx, 0f, 34f, 22f, (0x4A << 24) | (primary & 0x00FFFFFF));
+        fillRoundedF(ctx, -14f, 31f, 28f, 5f, 2.5f, 0x7A04070E, 0x2204070E);
+
+        // Legs / Boots
+        fillRoundedF(ctx, -9f, 10f, 8f, 21f, 2.5f, secondary, 0xFF060A12);
+        fillRoundedF(ctx, 1f, 10f, 8f, 21f, 2.5f, secondary, 0xFF060A12);
+        fillRoundedF(ctx, -9f, 24f, 8f, 7f, 2f, primary, secondary);
+        fillRoundedF(ctx, 1f, 24f, 8f, 7f, 2f, primary, secondary);
+
+        // Torso jacket / chestplate
+        fillRoundedF(ctx, -10.5f, -11f, 21f, 22.5f, 3.5f, secondary, 0xFF090E1A);
+        drawRoundedBorderF(ctx, -10.5f, -11f, 21f, 22.5f, 3.5f, 0.9f, (0x88 << 24) | (primary & 0x00FFFFFF));
+        // Chest accent emblem / trim
+        fillRoundedF(ctx, -6f, -6f, 12f, 3.5f, 1.5f, primary, visor);
+        fillTriangle(ctx, -4.5f, 0f, 4.5f, 0f, 0f, 5.5f, visor);
+
+        // Arms
+        fillRoundedF(ctx, -18f, -10f, 6.5f, 20f, 2.5f, secondary, primary);
+        fillRoundedF(ctx, 11.5f, -10f, 6.5f, 20f, 2.5f, secondary, primary);
+        fillRoundedF(ctx, -18f, 5f, 6.5f, 5f, 2f, skin, skin);
+        fillRoundedF(ctx, 11.5f, 5f, 6.5f, 5f, 2f, skin, skin);
+
+        // Head & Hood/Helmet
+        fillRoundedF(ctx, -9.5f, -31f, 19f, 18.5f, 4.2f, skin, skin);
+        fillRoundedF(ctx, -10.2f, -32.2f, 20.4f, 8.5f, 3.8f, hair, secondary);
+        fillRoundedF(ctx, -10.2f, -32.2f, 20.4f, 3.2f, 2f, primary, hair);
+        // Visor / Glowing eyes
+        fillRoundedF(ctx, -6.5f, -22.5f, 13f, 4.2f, 1.8f, 0xEE070B14, 0xEE070B14);
+        fillRoundedF(ctx, -5f, -21.5f, 3.6f, 2.2f, 1.0f, visor, visor);
+        fillRoundedF(ctx, 1.4f, -21.5f, 3.6f, 2.2f, 1.0f, visor, visor);
+
+        ctx.getMatrices().pop();
+    }
+
+    private static int getBrightTint(int argb) {
+        int r = Math.min(255, rOf(argb) + 75);
+        int g = Math.min(255, gOf(argb) + 75);
+        int b = Math.min(255, bOf(argb) + 75);
+        return (0xFF << 24) | (r << 16) | (g << 8) | b;
+    }
+
     /** Maps every module ID to a distinct, silky-smooth vector symbol. */
     public static void drawModuleIcon(DrawContext ctx, String id, String category, int cx, int cy, int col) {
         if (id == null) id = "";
@@ -828,6 +932,13 @@ public final class DrawHelper {
             case "scoreboard_clean" -> drawIconLayers(ctx, cx, cy, col);
             case "particles_mult" -> drawIconCrosshair(ctx, cx, cy, col);
             case "nametag_bg", "own_nametag" -> drawIconPerson(ctx, cx, cy, col);
+            case "motion_blur" -> drawIconLayers(ctx, cx, cy, col);
+            case "block_overlay" -> drawIconCube(ctx, cx, cy, col);
+            case "static_fov" -> drawIconCamera(ctx, cx, cy, col);
+            case "custom_vignette" -> drawIconEye(ctx, cx, cy, col);
+
+            // UTILITY
+            case "cyber_ui_sfx" -> drawIconSound(ctx, cx, cy, col);
 
             // SERVER
             case "waypoints" -> drawIconPin(ctx, cx, cy, col);

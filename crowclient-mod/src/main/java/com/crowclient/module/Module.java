@@ -16,6 +16,7 @@ public class Module {
     private boolean showBackground = true;
     private boolean textShadow = true;
     private int textColor = 0xFFFFFFFF;
+    private boolean favorite = false;
     private final List<ModuleSetting> settings = new ArrayList<>();
 
     public Module(String id, String name, String description, ModuleCategory category, boolean isHud, boolean defaultEnabled, int hudX, int hudY) {
@@ -58,6 +59,9 @@ public class Module {
     public void setTextShadow(boolean textShadow) { this.textShadow = textShadow; }
     public int getTextColor() { return textColor; }
     public void setTextColor(int textColor) { this.textColor = textColor; }
+    public boolean isFavorite() { return favorite; }
+    public void setFavorite(boolean favorite) { this.favorite = favorite; }
+    public void toggleFavorite() { this.favorite = !this.favorite; }
     public List<ModuleSetting> getSettings() { return settings; }
 
     public ModuleSetting getSetting(String key) {

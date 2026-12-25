@@ -9,21 +9,26 @@ public class ModuleSetting {
     private final String label;
     private final Type type;
     private boolean boolValue;
+    private boolean defaultBool;
     private double numValue;
+    private double defaultNum;
     private double min;
     private double max;
     private double step;
     private int colorValue;
+    private int defaultColor;
 
     public static ModuleSetting bool(String key, String label, boolean defaultValue) {
         ModuleSetting s = new ModuleSetting(key, label, Type.BOOLEAN);
         s.boolValue = defaultValue;
+        s.defaultBool = defaultValue;
         return s;
     }
 
     public static ModuleSetting number(String key, String label, double defaultValue, double min, double max, double step) {
         ModuleSetting s = new ModuleSetting(key, label, Type.NUMBER);
         s.numValue = defaultValue;
+        s.defaultNum = defaultValue;
         s.min = min;
         s.max = max;
         s.step = step;
@@ -33,6 +38,7 @@ public class ModuleSetting {
     public static ModuleSetting color(String key, String label, int argb) {
         ModuleSetting s = new ModuleSetting(key, label, Type.COLOR);
         s.colorValue = argb;
+        s.defaultColor = argb;
         return s;
     }
 
@@ -40,6 +46,12 @@ public class ModuleSetting {
         this.key = key;
         this.label = label;
         this.type = type;
+    }
+
+    public void reset() {
+        this.boolValue = defaultBool;
+        this.numValue = defaultNum;
+        this.colorValue = defaultColor;
     }
 
     public String getKey() { return key; }

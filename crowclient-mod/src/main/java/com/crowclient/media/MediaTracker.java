@@ -209,10 +209,86 @@ public final class MediaTracker {
         }
     }
 
+    private static final String[][] DEMO_TRACKS = {
+            {"Spotify", "Blinding Lights", "The Weeknd"},
+            {"YouTube", "Crow Lofi Beats", "Crow Radio"},
+            {"SoundCloud", "Midnight Drift", "KXST"},
+            {"Apple Music", "Starboy", "Daft Punk"}
+    };
+    private static volatile int demoIndex = 0;
+    private static volatile boolean demoPlaying = true;
+    private static volatile long trackStartMs = System.currentTimeMillis();
+
+    public static boolean hasLiveTrack() {
+        return playing && !track.isEmpty();
+    }
+
+    public static String getDisplayTitle() {
+        return hasLiveTrack() ? track : DEMO_TRACKS[demoIndex][1];
+    }
+
+    public static String getDisplayArtist() {
+        return hasLiveTrack() ? artist : DEMO_TRACKS[demoIndex][2];
+    }
+
+    public static String getDisplaySource() {
+        return hasLiveTrack() ? source : DEMO_TRACKS[demoIndex][0];
+    }
+
+    public static boolean isDisplayPlaying() {
+        return hasLiveTrack() ? playing : demoPlaying;
+    }
+
+    public static float getDisplayProgress() {
+        if (!isDisplayPlaying()) return 0.44f;
+        return (float) (((System.currentTimeMillis() - trackStartMs) % 180000L) / 180000.0);
+    }
+
+    public static void togglePlayPause() {
+        demoPlaying = !demoPlaying;
+        if (demoPlaying) trackStartMs = System.currentTimeMillis() - 40000L;
+        sendOsMediaKey("playpause");
+    }
+
+    public static void nextTrack() {
+        demoIndex = (demoIndex + 1) % DEMO_TRACKS.length;
+        demoPlaying = true;
+        trackStartMs = System.currentTimeMillis();
+        sendOsMediaKey("next");
+    }
+
+    public static void prevTrack() {
+        demoIndex = (demoIndex - 1 + DEMO_TRACKS.length) % DEMO_TRACKS.length;
+        demoPlaying = true;
+        trackStartMs = System.currentTimeMillis();
+        sendOsMediaKey("prev");
+    }
+
+    private static void sendOsMediaKey(String cmd) {
+        if (!hasLiveTrack()) return;
+        Thread t = new Thread(() -> {
+            try {
+                String os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
+                if (os.contains("win")) {
+                    // Virtual keys: 0xB3 Play/Pause, 0xB0 Next, 0xB1 Prev
+                    int vk = "next".equals(cmd) ? 0xB0 : ("prev".equals(cmd) ? 0xB1 : 0xB3);
+                    new ProcessBuilder("powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command",
+                            "(New-Object -ComObject WScript.Shell).SendKeys([char]" + vk + ")").start();
+                } else if (os.contains("linux")) {
+                    String action = "next".equals(cmd) ? "next" : ("prev".equals(cmd) ? "previous" : "play-pause");
+                    new ProcessBuilder("playerctl", action).start();
+                }
+            } catch (Throwable ignored) {}
+        }, "crowclient-media-cmd");
+        t.setDaemon(true);
+        t.start();
+    }
+
     public static int getSourceColor() {
-        return switch (source) {
+        String s = getDisplaySource();
+        return switch (s) {
             case "Spotify" -> 0xFF1DB954;
-            case "YouTube", "YT Music" -> 0xFFFF4D67;
+            case "YouTube", "YT Music", "Apple Music" -> 0xFFFF4D67;
             case "SoundCloud" -> 0xFFFF7A2F;
             default -> 0xFF2E86FF;
         };

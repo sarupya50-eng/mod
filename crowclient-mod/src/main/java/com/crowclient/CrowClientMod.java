@@ -2,6 +2,7 @@ package com.crowclient;
 
 import com.crowclient.account.AccountManager;
 import com.crowclient.config.ConfigManager;
+import com.crowclient.discord.DiscordRpc;
 import com.crowclient.gui.screens.CrowModMenuScreen;
 import com.crowclient.gui.screens.HudEditorScreen;
 import com.crowclient.hud.HudRenderer;
@@ -67,6 +68,11 @@ public class CrowClientMod implements ClientModInitializer {
     public static boolean ambientFeathers = true;
     public static boolean uiSounds = true;
     public static boolean smartHud = true;
+    public static boolean discordRpc = true;
+    public static String discordAppId = "";
+    public static boolean voiceEnabled = false;
+    public static String skinStyle = "crow";
+    public static final long sessionStartMs = System.currentTimeMillis();
     public static String lastServerAddress = "";
     public static String lastServerName = "";
     public static boolean autoReconnect = true;
@@ -102,6 +108,7 @@ public class CrowClientMod implements ClientModInitializer {
         WAYPOINTS = new WaypointManager();
         ConfigManager.load(MODULES, WAYPOINTS);
         AccountManager.load();
+        DiscordRpc.start();
 
         MENU_KEY = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.crowclient.menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, "category.crowclient"));
@@ -273,6 +280,17 @@ public class CrowClientMod implements ClientModInitializer {
             if (c != null && c.getSoundManager() != null) {
                 float finalPitch = Math.max(0.5f, Math.min(2.0f, pitch * (mult / 1.15f)));
                 c.getSoundManager().play(PositionedSoundInstance.master(SoundEvents.UI_BUTTON_CLICK.value(), finalPitch, 0.28f));
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Soft sci-fi chime used by the Settings "Test Voice & Chime" button. */
+    public static void playChime() {
+        try {
+            MinecraftClient c = MinecraftClient.getInstance();
+            if (c != null && c.getSoundManager() != null) {
+                c.getSoundManager().play(PositionedSoundInstance.master(SoundEvents.BLOCK_NOTE_BLOCK_CHIME.value(), 1.18f, 0.35f));
             }
         } catch (Throwable ignored) {
         }
