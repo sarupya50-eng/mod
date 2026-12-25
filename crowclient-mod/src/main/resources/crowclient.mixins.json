@@ -1,0 +1,37 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.crowclient.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "SplashOverlayMixin",
+    "TitleScreenMixin",
+    "GameRendererMixin",
+    "MouseMixin",
+    "InGameHudMixin",
+    "ClientPlayerInteractionManagerMixin",
+    "MinecraftClientAccessor",
+    "DisconnectedScreenMixin",
+    "CameraMixin",
+    "BackgroundRendererMixin",
+    "InGameOverlayRendererMixin",
+    "LivingEntityMixin",
+    "LivingEntityRendererMixin",
+    "EntityRenderDispatcherMixin",
+    "EntityRendererMixin",
+    "ParticleManagerMixin",
+    "WorldMixin",
+    "ChatHudAccessor",
+    "ChatHudMixin",
+    "ChatScreenMixin",
+    "HandledScreenMixin",
+    "LevelLoadingScreenMixin",
+    "ScreenStyleMixin",
+    "PressableWidgetMixin",
+    "WorldRendererMixin",
+    "AbstractClientPlayerEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

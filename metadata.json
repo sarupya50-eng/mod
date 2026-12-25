@@ -1,0 +1,6 @@
+{
+  "name": "Crow Client",
+  "description": "Crow Client — a fast, matte-black Minecraft Java Edition launcher built around Fabric, Modrinth, isolated profiles, and a 3D skin studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

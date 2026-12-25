@@ -1,0 +1,15 @@
+{
+  "name": "crowclient-discord-bot",
+  "version": "1.0.0",
+  "description": "All-in-one Discord management bot for Crow Client (welcome image embeds, styled channels & voice channels, lock/unlock, moderation).",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "deploy": "node deploy-commands.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.65",
+    "discord.js": "^14.18.0",
+    "dotenv": "^16.4.7"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "brandName": "Crow Client",
+  "accentColor": "#2574D9",
+  "highlightColor": "#6DB4FF",
+  "welcomeChannelName": "『👋』welcome",
+  "rulesChannelName": "『📜』rules",
+  "downloadsChannelName": "『🚀』downloads",
+  "generalChannelName": "『💬』general",
+  "blockInviteLinks": true,
+  "categories": [
+    {
+      "name": "╭─ 📣・INFORMATION",
+      "channels": [
+        { "name": "『📜』rules", "type": "text", "locked": true, "topic": "Read and follow server rules." },
+        { "name": "『📢』announcements", "type": "text", "locked": true, "topic": "Official Crow Client news and updates." },
+        { "name": "『👋』welcome", "type": "text", "locked": true, "topic": "Welcome to Crow Client!" },
+        { "name": "『🚀』downloads", "type": "text", "locked": true, "topic": "Official Crow Client builds and mod releases." },
+        { "name": "『🔄』changelogs", "type": "text", "locked": true, "topic": "Latest patch notes and improvements." }
+      ]
+    },
+    {
+      "name": "╭─ 💬・COMMUNITY",
+      "channels": [
+        { "name": "『💬』general", "type": "text", "locked": false, "topic": "Hang out and chat with the community." },
+        { "name": "『🎮』minecraft", "type": "text", "locked": false, "topic": "Share worlds, servers, mods, and shaders." },
+        { "name": "『⚔』pvp-clips", "type": "text", "locked": false, "topic": "Drop your best PvP clips and screenshots." },
+        { "name": "『🤖』bot-commands", "type": "text", "locked": false, "topic": "Use bot commands here." }
+      ]
+    },
+    {
+      "name": "╭─ 🛠・SUPPORT",
+      "channels": [
+        { "name": "『❓』help-desk", "type": "text", "locked": false, "topic": "Need help with Crow Client or mods? Ask here." },
+        { "name": "『💡』suggestions", "type": "text", "locked": false, "topic": "Suggest features for Crow Client." },
+        { "name": "『🐞』bug-reports", "type": "text", "locked": false, "topic": "Report launcher or mod bugs." }
+      ]
+    },
+    {
+      "name": "╭─ 🔊・VOICE",
+      "channels": [
+        { "name": "「🔊」General VC", "type": "voice", "locked": false, "userLimit": 0 },
+        { "name": "「⚔」PvP Lobby", "type": "voice", "locked": false, "userLimit": 4 },
+        { "name": "「🎮」Survival", "type": "voice", "locked": false, "userLimit": 8 },
+        { "name": "「💤」AFK", "type": "voice", "locked": false, "userLimit": 0 }
+      ]
+    }
+  ]
+}

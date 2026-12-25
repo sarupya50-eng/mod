@@ -1,0 +1,8 @@
+{
+  "key.crowclient.menu": "Open Crow Mod Menu",
+  "key.crowclient.hud_editor": "Edit HUD Layout",
+  "key.crowclient.zoom": "Zoom",
+  "key.crowclient.freelook": "FreeLook",
+  "key.crowclient.waypoints": "Open Waypoints",
+  "category.crowclient": "Crow Client"
+}

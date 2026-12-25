@@ -1,0 +1,36 @@
+name: Build Crow Client Mod (.jar)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Gradle 8.12.1
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.12.1'
+          cache-provider: 'basic'
+
+      - name: Build Fabric Mod JAR (1.21.4)
+        run: gradle build --stacktrace -Pminecraft_version=1.21.4 -Pyarn_mappings=1.21.4+build.8 -Pfabric_version=0.119.2+1.21.4
+
+      - name: Upload compiled JAR
+        uses: actions/upload-artifact@v7
+        with:
+          name: crowclient-mod-1.21.4
+          path: build/libs/*.jar
+          if-no-files-found: error

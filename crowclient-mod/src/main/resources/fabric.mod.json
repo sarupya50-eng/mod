@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "crowclient",
+  "version": "${version}",
+  "name": "Crow Client Mod",
+  "description": "Visual-only HUD, QoL, and combat-visual modules with a custom blurred Crow Client start screen, Auto Reconnect, Now Playing media HUD, Right Shift mod menu, and H HUD editor. Built specifically for Minecraft 1.21.4 (Fabric, Java 21, Yarn mappings).",
+  "authors": [
+    "Crow Client"
+  ],
+  "contact": {
+    "homepage": "https://crowclient.net"
+  },
+  "license": "MIT",
+  "icon": "assets/crowclient/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.crowclient.CrowClientMod"
+    ]
+  },
+  "mixins": [
+    "crowclient.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
